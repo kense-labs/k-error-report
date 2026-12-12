@@ -1,0 +1,8 @@
+{
+  "scope": "将非空错误文本、数字码与来源格式化为独立 JSON 报告。",
+  "domain": "消息长度 0..15，两种来源名，验证空消息不写入。",
+  "mutant": [
+    "    if message.len == 0 { return false; } format(out, \"{\\\"code\\\":\", code, \",\\\"message\\\":\"); json::format_string(out, message); out.append(\",\\\"source\\\":\"); json::format_string(out, source); out.push('}'); return true;",
+    "    if message.len == 1 { return false; } format(out, \"{\\\"code\\\":\", code, \",\\\"message\\\":\"); json::format_string(out, message); out.append(\",\\\"source\\\":\"); json::format_string(out, source); out.push('}'); return true;"
+  ]
+}
