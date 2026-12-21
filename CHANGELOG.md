@@ -2,6 +2,12 @@
 
 All notable changes to `k-error-report` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Completed the `error_report` API with `is_valid_report`, `render_report_with_severity`, and `render_text_report`.
+- Expanded E2E tests and verification model coverage for JSON and plain-text diagnostic reports.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification

@@ -3,8 +3,10 @@
 建议导入名为 `error_report`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-render_report(input, options) -> Result
-report_diagnostic(error) -> Diagnostic
+is_valid_report(message) -> bool
+render_report(code, message, source, out) -> bool
+render_report_with_severity(severity, code, message, source, out) -> bool
+render_text_report(code, message, source, out) -> bool
 ```
 
 | 契约 | 含义 |
