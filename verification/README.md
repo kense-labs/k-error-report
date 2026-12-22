@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `a624e23649a5a10ebb7660b630702f186dd6cc69`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `2ac48f6cecff56e25594d9d637fe5d51ac931c99`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为将非空错误文本、数字码与来源格式化为独立 JSON 报告。
-- [独立判据及枚举](model.k) 生成 32 个观察值，期望为真的有 30 个，为假的有 2 个。
+- [独立判据及枚举](model.k) 生成 34 个观察值，期望为真的有 32 个，为假的有 2 个。
 - 输入边界为消息长度 0..15，两种来源名，验证空消息不写入。
-- 契约文件 SHA-256 为 `4114c2356840d616df22287b54624e8d4821d5ab399ce0f64c3131f4942806f0`。
+- 契约文件 SHA-256 为 `c6e1e8d99498a5dcbb96b95ccd473546ad9acb11f1968a251c9f496f8b5cfcf5`。
 
 ## 结果
 
 ```text
-states: 63 generated, 32 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=31 Evaluate=31
+states: 67 generated, 34 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=33 Evaluate=33
 VERDICT: PASS
-states: 65 generated, 33 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=32 Evaluate=32
+states: 69 generated, 35 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=34 Evaluate=34
 VERDICT: PASS
 ```
 
@@ -21,7 +21,9 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if message.len == 0 { return false; } format(out, "{\"code\":", code, ",\"message\":"); json::format_string(out, message); out.append(",\"source\":"); json::format_string(out, source); out.push('}'); return true;` 改为 `    if message.len == 1 { return false; } format(out, "{\"code\":", code, ",\"message\":"); json::format_string(out, message); out.append(",\"source\":"); json::format_string(out, source); out.push('}'); return true;` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `inline fn render_report(code: i64, message: const u8[:], source: const u8[:], out: u8[>..]&) -> bool {
+    if message.len == 0 { return false; }` 改为 `inline fn render_report(code: i64, message: const u8[:], source: const u8[:], out: u8[>..]&) -> bool {
+    if message.len == 1 { return false; }` 后，第 0 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
