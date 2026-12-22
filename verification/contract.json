@@ -2,7 +2,14 @@
   "scope": "将非空错误文本、数字码与来源格式化为独立 JSON 报告。",
   "domain": "消息长度 0..15，两种来源名，验证空消息不写入。",
   "mutant": [
-    "    if message.len == 0 { return false; } format(out, \"{\\\"code\\\":\", code, \",\\\"message\\\":\"); json::format_string(out, message); out.append(\",\\\"source\\\":\"); json::format_string(out, source); out.push('}'); return true;",
-    "    if message.len == 1 { return false; } format(out, \"{\\\"code\\\":\", code, \",\\\"message\\\":\"); json::format_string(out, message); out.append(\",\\\"source\\\":\"); json::format_string(out, source); out.push('}'); return true;"
-  ]
+    "inline fn render_report(code: i64, message: const u8[:], source: const u8[:], out: u8[>..]&) -> bool {\n    if message.len == 0 { return false; }",
+    "inline fn render_report(code: i64, message: const u8[:], source: const u8[:], out: u8[>..]&) -> bool {\n    if message.len == 1 { return false; }"
+  ],
+  "verifiedBounds": {
+    "full": 34,
+    "prefix": 33,
+    "previousFull": 32,
+    "previousSource": "a624e23649a5a10ebb7660b630702f186dd6cc69",
+    "preservedRowsSha256": "ddc6247794ae144dfd1d59938e050935978a873ab406eb0d2eabb4004198b702"
+  }
 }
